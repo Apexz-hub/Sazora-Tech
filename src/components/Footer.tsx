@@ -92,7 +92,7 @@ export default function Footer() {
                   Join Server Discord
                 </p>
                 <p className="text-slate-400 text-xs mt-0.5">
-                  discord.gg/tsVzxbBvP8
+                  Sazora Tech | Digital Services
                 </p>
               </div>
             </a>

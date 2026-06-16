@@ -29,9 +29,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body className="min-h-screen bg-background text-slate-200 antialiased grid-bg">
+      <body className="min-h-screen bg-background text-text antialiased grid-bg">
         {children}
       </body>
+
     </html>
   );
 }

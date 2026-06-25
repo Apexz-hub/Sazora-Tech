@@ -39,10 +39,8 @@ export default function Hero() {
         >
           <span className="text-white">Wujudkan Ide</span>
           <br />
-          <span className="bg-gradient-to-r from-neonBlue via-neonPurple to-neonPink bg-clip-text text-transparent">
-            Digital Anda
-          </span>
-        </motion.h1>
+          <span className="">Digital Anda Disini</span>
+          </motion.h1>
 
         {/* Subheadline */}
         <motion.p

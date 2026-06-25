@@ -48,7 +48,12 @@ export async function POST(req: NextRequest) {
     .slice(-12);
 
   const apiKey = process.env.GEMINI_API_KEY;
-const model = process.env.AI_CHAT_MODEL || "gemini-3.5-flash";
+  const model = process.env.AI_CHAT_MODEL || "gemini-3.5-flash";
+
+
+  // Biar makin aman dari error & request menggantung
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25_000);
 
   if (!apiKey) {
     return NextResponse.json(
@@ -83,6 +88,7 @@ const model = process.env.AI_CHAT_MODEL || "gemini-3.5-flash";
     headers: {
       "Content-Type": "application/json",
     },
+    signal: controller.signal,
     body: JSON.stringify({
       contents,
       generationConfig: {
@@ -91,18 +97,24 @@ const model = process.env.AI_CHAT_MODEL || "gemini-3.5-flash";
     }),
   });
 
+
   if (!response.ok) {
     const text = await response.text().catch(() => "");
+    clearTimeout(timeout);
     return NextResponse.json({ error: text || "AI request gagal" }, { status: 500 });
   }
+
+  clearTimeout(timeout);
 
   const data = (await response.json()) as any;
   const textOut: string =
     data?.candidates?.[0]?.content?.parts
       ?.map((p: any) => (typeof p?.text === "string" ? p.text : ""))
-      .join("") || "";
+      .join("") ||
+    // fallback jika response punya format lain
+    (data?.candidates?.[0]?.content?.parts?.[0]?.text ?? "");
 
-  return new NextResponse(textOut, {
+  return new NextResponse(String(textOut || ""), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",

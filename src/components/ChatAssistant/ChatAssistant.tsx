@@ -102,7 +102,7 @@ export default function ChatAssistant() {
       });
 
       if (!res.ok || !res.body) {
-        throw new Error("Gagal mengambil respons AI");
+        throw new Error("AI Sedang Banyak Permintaan, Coba Lagi Nanti");
       }
 
       const reader = res.body.getReader();
@@ -130,7 +130,7 @@ export default function ChatAssistant() {
                 content:
                   (m.content || "") +
                   (m.content ? "\n\n" : "") +
-                  `**Error:** ${message}`,
+                  ` ${message}`,
               }
             : m
         )

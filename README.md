@@ -111,6 +111,13 @@ Buka [http://localhost:3000](http://localhost:3000)
 | `DISCORD_WEBHOOK_DISCORD_BOT`    | Webhook channel `#order-discord-bot`    |
 | `DISCORD_WEBHOOK_WHATSAPP_BOT`   | Webhook channel `#order-whatsapp-bot`   |
 
+### AI Chat (Gemini)
+
+| Variable         | Deskripsi                                                 |
+| ---------------- | --------------------------------------------------------- |
+| `GEMINI_API_KEY` | API key Google Gemini untuk endpoint `/api/chat`          |
+| `AI_CHAT_MODEL`  | (opsional) nama model Gemini. Default: `gemini-1.5-flash` |
+
 ## 📞 Kontak
 
 - Email: -

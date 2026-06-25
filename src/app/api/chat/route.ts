@@ -93,7 +93,7 @@ const model = process.env.AI_CHAT_MODEL || "gemini-3.5-flash";
 
   if (!response.ok) {
     const text = await response.text().catch(() => "");
-    return NextResponse.json({ error: text || "AI request gagal" }, { status: 500 });
+    return NextResponse.json({ error: text || "AI Sedang Banyak Permintaan, Coba Lagi Nanti" }, { status: 500 });
   }
 
   const data = (await response.json()) as any;
